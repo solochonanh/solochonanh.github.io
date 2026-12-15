@@ -1,1 +1,31 @@
-khong co
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Album chọn ảnh</title>
+<meta property="og:title" content="Album chọn ảnh">
+<meta property="og:description" content="Bấm để xem và chọn ảnh ưng ý.">
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f4f4f7; color: #222; text-align: center; }
+  .box { padding: 24px; max-width: 340px; }
+  .sp { width: 34px; height: 34px; margin: 0 auto 14px; border: 3px solid #ddd; border-top-color: #4f46e5; border-radius: 50%; animation: q .8s linear infinite; }
+  @keyframes q { to { transform: rotate(360deg); } }
+  @media (prefers-color-scheme: dark) { body { background: #111; color: #eee; } .sp { border-color: #333; border-top-color: #818cf8; } }
+</style>
+</head>
+<body>
+<div class="box" id="box"><div class="sp"></div>Đang mở album…</div>
+<script>
+  // Link ngắn gửi khách: solochonanh.github.io/#<mã>  (hoặc /album.html#t=<mã>) → trang chọn ảnh của app Solo.
+  (function () {
+    var h = location.hash.replace(/^#/, '');
+    var rest = /^t=/.test(h) ? h : 't=' + h;
+    var tok = rest.slice(2).split('&')[0];
+    if (/^[A-Za-z0-9_-]{16,64}$/.test(tok)) { location.replace('https://damanh0928-alt.github.io/solo-app/album.html#' + rest); return; }
+    document.getElementById('box').innerHTML = '<b>Link chưa đúng</b><br>Bạn kiểm tra lại link nhiếp ảnh gia đã gửi nhé.';
+  })();
+</script>
+</body>
+</html>
